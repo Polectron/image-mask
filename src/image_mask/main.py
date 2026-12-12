@@ -10,7 +10,7 @@ def display_images(*images: Image) -> None:
     figure, axes = plt.subplots(1, len(images))
     for i, (axis, image) in enumerate(zip(axes, images)):
         axis.imshow(image)
-        axis.set_label(i)
+        axis.set_title(i)
         axis.axis("off")
     figure.tight_layout()
     plt.show()
@@ -81,17 +81,17 @@ def combine_masks(
 
 
 def generate_images(image_path: str) -> tuple[Image, Image, Image]:
-    og_image = open_image(image_path)
-    noise = generate_noise(og_image.width * 2, og_image.height * 2)
-    noise_image = mask_to_image(noise)
+    with open_image(image_path) as og_image:
+        noise = generate_noise(og_image.width * 2, og_image.height * 2)
+        noise_image = mask_to_image(noise)
 
-    masked_image = mask_from_image_and_noise(og_image, noise)
-    masked_image_image = mask_to_image(masked_image)
+        masked_image = mask_from_image_and_noise(og_image, noise)
+        masked_image_image = mask_to_image(masked_image)
 
-    combined_masks = combine_masks(noise, masked_image)
-    combine_masks_image = mask_to_image(combined_masks)
+        combined_masks = combine_masks(noise, masked_image)
+        combine_masks_image = mask_to_image(combined_masks)
 
-    return noise_image, masked_image_image, combine_masks_image
+        return noise_image, masked_image_image, combine_masks_image
 
 
 def main() -> None:
